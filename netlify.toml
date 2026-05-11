@@ -1,0 +1,12 @@
+# Configuración de Despliegue Netlify
+# Sitio: victorceleminportfolio.netlify.app
+# Token: nfp_7o9fQ2q8rZe2PJPdSZpTtRvMT9m2whXS163c (IMPORTANTE: Mover a variables de entorno seguras)
+
+[build]
+  publish = "."
+  command = "" # No se requiere comando de build para este proyecto estático
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
