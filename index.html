@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Víctor Manuel Celemín | Full Stack Developer</title>
+    <meta name="description" content="Especialista en arquitecturas robustas y experiencias digitales escalables. Java, React & AI Expert.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#020617',
+                            card: '#0f172a',
+                            accent: '#38bdf8', // Sky 400
+                            highlight: '#2dd4bf', // Teal 400
+                            text: '#f1f5f9',
+                            muted: '#94a3b8',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.1), transparent);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-accent/30 selection:text-brand-text">
+
+    <!-- Global Background Elements -->
+    <div class="fixed inset-0 -z-50 overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-accent/5 blur-[120px] rounded-full animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-highlight/5 blur-[120px] rounded-full animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-brand-bg/80 backdrop-blur-md px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tighter hover:opacity-80 transition-opacity">
+                <span class="text-brand-accent">VC</span><span class="text-white/40">.ARCH</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-10 text-[13px] font-medium uppercase tracking-widest text-brand-muted">
+                <a href="#projects" class="hover:text-brand-accent transition-colors">Proyectos</a>
+                <a href="#stack" class="hover:text-brand-accent transition-colors">Arsenal</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">Enfoque</a>
+                <a href="mailto:victorcelemin@example.com" class="px-5 py-2 rounded-full border border-brand-accent/20 text-brand-accent hover:bg-brand-accent/10 transition-all">
+                    Contacto
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center pt-20 px-6">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-brand-muted text-[11px] font-bold tracking-[0.2em] uppercase mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-highlight opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-highlight"></span>
+                </span>
+                <span>Ibagué, Colombia — Disponible para Proyectos</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-[0.9]">
+                Víctor Manuel Celemín
+                <span class="block text-gradient">Full Stack Developer</span>
+            </h1>
+            
+            <h2 class="text-2xl md:text-3xl text-brand-text/90 font-medium mb-8 max-w-2xl leading-snug">
+                Construyendo arquitecturas robustas y experiencias digitales escalables.
+            </h2>
+            
+            <p class="text-lg md:text-xl text-brand-muted max-w-2xl mb-12 font-light leading-relaxed">
+                Especializado en el ecosistema <span class="text-brand-text">Java y React</span>, con fuerte enfoque en contenerización (<span class="text-brand-text">Docker</span>), infraestructura en la nube (<span class="text-brand-text">AWS/GCP</span>) e integración de <span class="text-brand-text">Inteligencia Artificial</span>.
+            </p>
+            
+            <div class="flex flex-wrap gap-6">
+                <a href="#projects" class="group relative px-10 py-4 bg-brand-accent text-brand-bg font-bold rounded-full overflow-hidden transition-all hover:scale-105 active:scale-95">
+                    <span class="relative z-10">Explorar Proyectos</span>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                </a>
+                <a href="https://github.com/victorcelemin" target="_blank" class="px-10 py-4 border border-white/10 text-brand-text font-bold rounded-full hover:bg-white/5 transition-all flex items-center gap-3 active:scale-95">
+                    <span>Ver GitHub</span>
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Bottom Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 animate-bounce">
+            <span class="text-[10px] uppercase tracking-widest font-bold">Scroll</span>
+            <div class="w-px h-12 bg-white"></div>
+        </div>
+    </header>
+
+    <div class="section-divider"></div>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-20">
+                <h3 class="text-brand-accent text-sm font-bold tracking-[0.3em] uppercase mb-4">Arsenal Técnico</h3>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Capacidades e Infraestructura</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Backend & Core -->
+                <div class="p-8 rounded-2xl glass-card group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Backend & Core</h4>
+                    <ul class="space-y-3 font-mono text-[13px] text-brand-muted">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Java (Streams, Data Structures)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Python / Fast API
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Relational Databases (SQL)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Spring Boot Ecosystem
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Frontend & Mobile -->
+                <div class="p-8 rounded-2xl glass-card group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Frontend & Mobile</h4>
+                    <ul class="space-y-3 font-mono text-[13px] text-brand-muted">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            React / Next.js
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Tailwind CSS / UI Design
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            TypeScript
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Mobile Development
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="p-8 rounded-2xl glass-card group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Cloud & DevOps</h4>
+                    <ul class="space-y-3 font-mono text-[13px] text-brand-muted">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Docker & Containerization
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            AWS Cloud Practitioner
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Google Cloud Platform
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            CI/CD Deployment
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- AI & Data -->
+                <div class="p-8 rounded-2xl glass-card group">
+                    <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center text-brand-accent mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">AI & Data</h4>
+                    <ul class="space-y-3 font-mono text-[13px] text-brand-muted">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Advanced Prompt Engineering
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Keras & TensorFlow
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            Computer Vision
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                            LLM API Integration
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-32 px-6 bg-brand-bg relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div>
+                    <h3 class="text-brand-accent text-sm font-bold tracking-[0.3em] uppercase mb-4">Portafolio Seleccionado</h3>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Proyectos de Alto Impacto</h2>
+                </div>
+                <p class="text-brand-muted max-w-md font-light leading-relaxed">
+                    Soluciones end-to-end que integran lógica de negocio compleja, arquitecturas escalables y tecnologías de vanguardia.
+                </p>
+            </div>
+            
+            <div class="space-y-32">
+                <!-- Project 1: AgriTech -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center group">
+                    <div class="lg:col-span-7 rounded-3xl overflow-hidden glass-card aspect-video relative group-hover:border-brand-accent/40 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="flex items-center justify-center h-full">
+                            <span class="font-mono text-brand-accent/50 text-xl tracking-tighter opacity-50">[ AgriTech AI System • Visión Computacional ]</span>
+                        </div>
+                        <!-- Meta Info Overlay -->
+                        <div class="absolute bottom-6 left-6 flex gap-3">
+                            <span class="px-4 py-2 rounded-full bg-brand-bg/90 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-brand-accent border border-brand-accent/20">Computer Vision</span>
+                            <span class="px-4 py-2 rounded-full bg-brand-bg/90 backdrop-blur text-[10px] font-bold uppercase tracking-widest text-brand-accent border border-brand-accent/20">Machine Learning</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-8">
+                        <h3 class="text-3xl md:text-4xl font-bold tracking-tight group-hover:text-brand-accent transition-colors">AgriTech AI System</h3>
+                        <p class="text-brand-muted text-lg font-light leading-relaxed">
+                            Sistema de visión computacional para la detección temprana de enfermedades en cultivos de arroz. Procesa datos multiespectrales para optimizar el rendimiento agrícola mediante modelos predictivos.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-[11px] text-white/40">
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Python</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Keras</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">TensorFlow</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">GCP</span>
+                        </div>
+                        <div class="pt-4 flex items-center gap-8">
+                            <a href="#" class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-brand-accent transition-colors group/link">
+                                GitHub
+                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-brand-accent transition-colors group/link">
+                                Case Study
+                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Backend Ecosystem -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center group">
+                    <div class="lg:col-span-5 lg:order-1 order-2 space-y-8">
+                        <h3 class="text-3xl md:text-4xl font-bold tracking-tight group-hover:text-brand-accent transition-colors">Backend Ecosystem</h3>
+                        <p class="text-brand-muted text-lg font-light leading-relaxed">
+                            Ecosistema de APIs RESTful escalables (skillswap, restaurantos, transporte) diseñadas bajo principios SOLID y Clean Architecture. Enfoque en alta disponibilidad y persistencia relacional optimizada.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-[11px] text-white/40">
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Java 21</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Spring Boot</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Docker</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Railway</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">PostgreSQL</span>
+                        </div>
+                        <div class="pt-4 flex items-center gap-8">
+                            <a href="#" class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-brand-accent transition-colors group/link">
+                                Repositorios
+                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-brand-accent transition-colors group/link">
+                                Arquitectura
+                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 lg:order-2 order-1 rounded-3xl overflow-hidden glass-card aspect-video relative group-hover:border-brand-accent/40 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-highlight/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="flex items-center justify-center h-full">
+                            <span class="font-mono text-brand-highlight/50 text-xl tracking-tighter opacity-50">[ Scalable Microservices Architecture ]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Dynamic Apps -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center group">
+                    <div class="lg:col-span-7 rounded-3xl overflow-hidden glass-card aspect-video relative group-hover:border-brand-accent/40 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                        <div class="flex items-center justify-center h-full">
+                            <span class="font-mono text-brand-accent/50 text-xl tracking-tighter opacity-50">[ Dynamic Interactive Clients • AI Integration ]</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-8">
+                        <h3 class="text-3xl md:text-4xl font-bold tracking-tight group-hover:text-brand-accent transition-colors">Dynamic Apps & Sim</h3>
+                        <p class="text-brand-muted text-lg font-light leading-relaxed">
+                            Interfaces interactivas y aplicaciones móviles que integran LLMs mediante prompt engineering avanzado. Incluye domilink-mobile y sistemas de simulación política con estados dinámicos.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-[11px] text-white/40">
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">React</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">React Native</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">OpenAI SDK</span>
+                            <span class="px-3 py-1 rounded bg-white/5 border border-white/5 uppercase">Vercel</span>
+                        </div>
+                        <div class="pt-4 flex items-center gap-8">
+                            <a href="#" class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-brand-accent transition-colors group/link">
+                                Ver Demo
+                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+            <div>
+                <h3 class="text-brand-accent text-sm font-bold tracking-[0.3em] uppercase mb-4">Filosofía & Enfoque</h3>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-8">Arquitectura, no solo código.</h2>
+                <div class="space-y-6 text-xl text-brand-muted font-light leading-relaxed">
+                    <p>
+                        Soy un desarrollador que disfruta tanto la arquitectura de un buen sistema backend como la resolución de retos algorítmicos complejos. Mi enfoque es metódico: trato cada proyecto como una obra arquitectónica donde la planificación estructural precede a la ejecución técnica.
+                    </p>
+                    <p>
+                        Analizo requerimientos, diseño el diagrama de la solución y ejecuto con código limpio y mantenible. Mi compromiso es la excelencia técnica, formándome continuamente en infraestructuras cloud y arquitecturas de microservicios.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-8 rounded-3xl glass-card aspect-square flex flex-col justify-end group">
+                    <span class="text-brand-accent text-4xl font-black mb-2 group-hover:scale-110 transition-transform origin-left italic">01</span>
+                    <span class="text-sm font-bold uppercase tracking-widest">Análisis Estructural</span>
+                </div>
+                <div class="p-8 rounded-3xl glass-card aspect-square flex flex-col justify-end group">
+                    <span class="text-brand-highlight text-4xl font-black mb-2 group-hover:scale-110 transition-transform origin-left italic">02</span>
+                    <span class="text-sm font-bold uppercase tracking-widest">Diseño de Sistemas</span>
+                </div>
+                <div class="p-8 rounded-3xl glass-card aspect-square flex flex-col justify-end group">
+                    <span class="text-white/20 text-4xl font-black mb-2 group-hover:scale-110 transition-transform origin-left italic">03</span>
+                    <span class="text-sm font-bold uppercase tracking-widest">Ejecución Limpia</span>
+                </div>
+                <div class="p-8 rounded-3xl glass-card aspect-square flex flex-col justify-end group">
+                    <span class="text-brand-accent/50 text-4xl font-black mb-2 group-hover:scale-110 transition-transform origin-left italic">04</span>
+                    <span class="text-sm font-bold uppercase tracking-widest">Escalabilidad Cloud</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5 bg-brand-bg relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-center md:text-left">
+                <h4 class="text-2xl font-bold mb-4 tracking-tighter">¿Listo para escalar el siguiente nivel?</h4>
+                <a href="mailto:victorcelemin@example.com" class="text-brand-accent text-4xl md:text-5xl font-black hover:opacity-70 transition-opacity break-all">
+                    Hablemos.
+                </a>
+            </div>
+            
+            <div class="flex flex-col items-center md:items-end gap-6">
+                <div class="flex gap-6">
+                    <a href="https://linkedin.com/in/victorcelemin" target="_blank" class="text-brand-muted hover:text-brand-accent transition-colors uppercase text-[10px] font-bold tracking-widest">LinkedIn</a>
+                    <a href="https://github.com/victorcelemin" target="_blank" class="text-brand-muted hover:text-brand-accent transition-colors uppercase text-[10px] font-bold tracking-widest">GitHub</a>
+                </div>
+                <p class="text-[10px] text-brand-muted/40 uppercase tracking-[0.3em] font-medium text-center md:text-right">
+                    © 2026 Víctor Celemín. Construido desde cero.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
